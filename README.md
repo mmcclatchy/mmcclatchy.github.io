@@ -21,7 +21,9 @@ Open it over HTTP rather than as a `file://` path, because browsers block JS mod
 
 ## Deploy
 
-GitHub Pages serves this from the `main` branch of the `mmcclatchy.github.io` repo. Push to `main` and the site updates within a minute or two.
+GitHub Pages serves this from the `main` branch of the `mmcclatchy.github.io` repo, at the custom domain https://markmcclatchy.com/ (set by the `CNAME` file; https://mmcclatchy.github.io/ redirects there). Push to `main` and the site updates within a minute or two.
+
+DNS for markmcclatchy.com (at the registrar) points the apex at GitHub Pages' A records and `www` at `mmcclatchy.github.io`.
 
 ## Print / PDF
 
