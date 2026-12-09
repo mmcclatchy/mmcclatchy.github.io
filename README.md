@@ -35,3 +35,4 @@ Print the page, or save it as a PDF from the browser's print dialog. A print sty
 - Projects, Experience, Skills (with Education) and About are tabs. Each is a `<section class="panel">` in `index.html` with a matching link in the tab bar; the first tab is the default.
 - The scores in the Respec-AI example run (62, 78, 91) and the gate (85) are illustrative. Change them through the `--score` values in `index.html` and `--gate` in `css/styles.css`.
 - The social card (`assets/og-image.jpg`) is a static image. Regenerate it if your name, title or photo changes.
+- `service-worker.js` is not used by this site. It retires the service worker the old React site installed at the same path, so returning visitors stop seeing the cached old site. It can be deleted once that's no longer a concern (a few months).
