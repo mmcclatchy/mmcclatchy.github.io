@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mark McClatchy — AI Systems Engineer</title>
+  <meta name="description" content="Mark McClatchy builds AI systems that pair model judgment with deterministic code: agent workflows, RAG, and MCP tooling on a backend, platform, and data engineering foundation.">
+  <link rel="canonical" href="https://mmcclatchy.github.io/">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#ebf0ea" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#19221d" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+
+  <meta property="og:type" content="profile">
+  <meta property="og:title" content="Mark McClatchy — AI Systems Engineer">
+  <meta property="og:description" content="Models for the judgment calls. Deterministic code for everything that has to be right every time.">
+  <meta property="og:url" content="https://mmcclatchy.github.io/">
+  <meta property="og:image" content="https://mmcclatchy.github.io/assets/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Mark McClatchy, AI Systems Engineer">
+  <meta property="profile:first_name" content="Mark">
+  <meta property="profile:last_name" content="McClatchy">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="preload" href="assets/fonts/AtkinsonNext-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/styles.css">
+
+  <!-- Runs before first paint: apply a saved theme and flag that JS is available. -->
+  <script>
+    document.documentElement.classList.add("js");
+    try {
+      const theme = localStorage.getItem("theme");
+      if (theme === "light" || theme === "dark") document.documentElement.dataset.theme = theme;
+    } catch {}
+  </script>
+  <script type="module" src="js/main.js"></script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Mark McClatchy",
+    "jobTitle": "AI Systems Engineer",
+    "url": "https://mmcclatchy.github.io/",
+    "image": "https://mmcclatchy.github.io/assets/mark-mcclatchy.jpg",
+    "email": "mailto:markmcclatchy@gmail.com",
+    "sameAs": [
+      "https://www.linkedin.com/in/mark-mcclatchy-155367bb/",
+      "https://github.com/mmcclatchy"
+    ],
+    "knowsAbout": [
+      "AI agents",
+      "LLM workflows",
+      "Retrieval-augmented generation",
+      "Model Context Protocol",
+      "Python",
+      "Rust",
+      "AWS",
+      "Terraform",
+      "Data pipelines"
+    ],
+    "alumniOf": [
+      { "@type": "EducationalOrganization", "name": "App Academy" },
+      { "@type": "EducationalOrganization", "name": "Kutztown University of Pennsylvania" }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <!-- Icons and diagram arrowheads, drawn once and reused. -->
+  <svg class="sprite" aria-hidden="true" focusable="false">
+    <defs>
+      <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+        <path class="arrowhead" d="M0 1.2 9 5 0 8.8z"/>
+      </marker>
+      <marker id="arrow-pass" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+        <path class="arrowhead arrowhead--pass" d="M0 1.2 9 5 0 8.8z"/>
+      </marker>
+    </defs>
+    <symbol id="i-github" viewBox="0 0 24 24">
+      <path fill="currentColor" d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/>
+    </symbol>
+    <symbol id="i-linkedin" viewBox="0 0 24 24">
+      <path fill="currentColor" d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 1 1 0-4.125 2.062 2.062 0 0 1 0 4.125zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+    </symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="2.5" y="4.5" width="19" height="15" rx="2.5"/>
+        <path d="m3.5 6.5 8.5 6.5 8.5-6.5"/>
+      </g>
+    </symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="8.5" y="8.5" width="12" height="12" rx="2"/>
+        <path d="M15.5 8.5V5.5a2 2 0 0 0-2-2h-8a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h3"/>
+      </g>
+    </symbol>
+    <symbol id="i-external" viewBox="0 0 24 24">
+      <path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M7 17 17 7M8 7h9v9"/>
+    </symbol>
+    <symbol id="i-check" viewBox="0 0 24 24">
+      <path fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.5 5 5 10-11"/>
+    </symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+        <circle cx="12" cy="12" r="4"/>
+        <path d="M12 2.5v2M12 19.5v2M4.6 4.6l1.4 1.4M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4 6 18M18 6l1.4-1.4"/>
+      </g>
+    </symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24">
+      <path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7Z"/>
+    </symbol>
+  </svg>
+
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="masthead">
+    <div class="wrap masthead-inner">
+      <a class="wordmark" href="#top">Mark McClatchy</a>
+      <nav class="masthead-nav" aria-label="Contact">
+        <ul class="masthead-links">
+          <li>
+            <a href="mailto:markmcclatchy@gmail.com">
+              <svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg>
+              <span class="link-label">Email</span>
+              <span class="print-only">markmcclatchy@gmail.com</span>
+            </a>
+          </li>
+          <li>
+            <a href="https://www.linkedin.com/in/mark-mcclatchy-155367bb/" rel="me">
+              <svg class="icon" aria-hidden="true"><use href="#i-linkedin"/></svg>
+              <span class="link-label">LinkedIn</span>
+              <span class="print-only">linkedin.com/in/mark-mcclatchy-155367bb</span>
+            </a>
+          </li>
+          <li>
+            <a href="https://github.com/mmcclatchy" rel="me">
+              <svg class="icon" aria-hidden="true"><use href="#i-github"/></svg>
+              <span class="link-label">GitHub</span>
+              <span class="print-only">github.com/mmcclatchy</span>
+            </a>
+          </li>
+        </ul>
+        <button type="button" class="theme-toggle" hidden>
+          <svg class="icon icon-sun" aria-hidden="true"><use href="#i-sun"/></svg>
+          <svg class="icon icon-moon" aria-hidden="true"><use href="#i-moon"/></svg>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ============ Hero ============ -->
+    <section id="top" class="hero" aria-labelledby="name">
+      <div class="wrap hero-grid">
+        <picture class="hero-photo">
+          <source srcset="assets/mark-mcclatchy.webp" type="image/webp">
+          <img class="portrait" src="assets/mark-mcclatchy.jpg" width="400" height="400" alt="Mark McClatchy, smiling, outdoors in front of green trees">
+        </picture>
+        <hgroup class="hero-name">
+          <h1 id="name">Mark McClatchy</h1>
+          <p class="role">AI Systems Engineer</p>
+        </hgroup>
+        <p class="tagline">Models for the judgment calls. Deterministic code for everything that has to be right every time.</p>
+        <p class="intro">I build agent workflows, RAG systems, and MCP tooling, and I treat them as software that has to be correct, observable, and safe to ship, not a demo that works once.</p>
+        <div class="hero-actions">
+          <a class="btn btn--primary" href="mailto:markmcclatchy@gmail.com">
+            <svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg>Email me
+          </a>
+          <a class="btn" href="https://github.com/mmcclatchy">
+            <svg class="icon" aria-hidden="true"><use href="#i-github"/></svg>See my GitHub
+          </a>
+          <p class="availability">
+            <svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Open to AI engineering roles
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ Tabs ============
+         Without JavaScript this is a list of in-page links and every section
+         below is shown. js/main.js turns it into tabs. -->
+    <div class="tabs" data-tabs>
+      <div class="tabbar">
+        <div class="wrap">
+          <ul class="tablist" aria-label="Sections">
+            <li><a class="tab" id="tab-projects" href="#projects">Projects<span class="tab-mark" aria-hidden="true"></span></a></li>
+            <li><a class="tab" id="tab-experience" href="#experience">Experience<span class="tab-mark" aria-hidden="true"></span></a></li>
+            <li><a class="tab" id="tab-skills" href="#skills">Skills<span class="tab-mark" aria-hidden="true"></span></a></li>
+            <li><a class="tab" id="tab-about" href="#about">About<span class="tab-mark" aria-hidden="true"></span></a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="panels">
+        <!-- ============ Projects ============ -->
+        <section id="projects" class="panel" aria-labelledby="projects-title">
+          <div class="wrap panel-inner">
+            <h2 id="projects-title" class="panel-title">Projects</h2>
+
+            <article id="respec-ai" class="project">
+              <header class="project-head">
+                <h3 class="project-title">Respec-AI</h3>
+                <a class="repo-link" href="https://github.com/mmcclatchy/respec-ai">
+                  <span>github.com/<wbr>mmcclatchy/<wbr>respec-ai</span>
+                  <svg class="icon" aria-hidden="true"><use href="#i-external"/></svg>
+                </a>
+              </header>
+              <p class="project-lede">Spec-driven development with AI agents. It turns a plan into a roadmap, phases, and code, and each step has to clear a critic’s quality gate, or your sign-off, before the next one starts.</p>
+              <div class="project-figures">
+                <figure class="diagram">
+                  <svg class="diagram-wide" viewBox="0 0 680 214" aria-hidden="true">
+                    <g class="d-edges">
+                      <path d="M104 104H140" marker-end="url(#arrow)"/>
+                      <path d="M260 104H296" marker-end="url(#arrow)"/>
+                      <path d="M400 104H436" marker-end="url(#arrow)"/>
+                      <path class="d-pass" d="M528 96C552 96 556 36 580 36" marker-end="url(#arrow-pass)"/>
+                      <path class="d-dashed" d="M528 112C552 112 556 172 580 172" marker-end="url(#arrow)"/>
+                      <path d="M482 128V178Q482 188 472 188H210Q200 188 200 178V128" marker-end="url(#arrow)"/>
+                    </g>
+                    <g class="d-nodes">
+                      <rect x="0" y="80" width="104" height="48" rx="8"/>
+                      <rect x="140" y="80" width="120" height="48" rx="8"/>
+                      <rect x="296" y="76" width="104" height="56" rx="8"/>
+                      <rect class="d-gate" x="436" y="80" width="92" height="48" rx="8"/>
+                      <rect class="d-ok" x="580" y="16" width="100" height="40" rx="8"/>
+                      <rect x="580" y="152" width="100" height="40" rx="8"/>
+                    </g>
+                    <g class="d-text">
+                      <text x="52" y="109">Plan &amp; spec</text>
+                      <text x="200" y="109">Producer agent</text>
+                      <text x="348" y="101">Critic agent</text>
+                      <text class="d-sub" x="348" y="119">scores 0–100</text>
+                      <text x="482" y="109">Quality gate</text>
+                      <text class="d-ok-text" x="630" y="41">Proceed</text>
+                      <text x="630" y="177">Ask a person</text>
+                    </g>
+                    <g class="d-labels">
+                      <text class="d-pass-label" x="546" y="62" text-anchor="end">passes</text>
+                      <text x="546" y="152" text-anchor="end">stalls</text>
+                      <text x="341" y="207">below the gate: refine with feedback</text>
+                    </g>
+                  </svg>
+                  <svg class="diagram-tall" viewBox="0 0 320 392" aria-hidden="true">
+                    <g class="d-edges">
+                      <path d="M160 44V76" marker-end="url(#arrow)"/>
+                      <path d="M160 120V152" marker-end="url(#arrow)"/>
+                      <path d="M160 208V240" marker-end="url(#arrow)"/>
+                      <path class="d-pass" d="M128 284C128 314 75 312 75 344" marker-end="url(#arrow-pass)"/>
+                      <path class="d-dashed" d="M192 284C192 314 245 312 245 344" marker-end="url(#arrow)"/>
+                      <path d="M230 262H284Q296 262 296 250V110Q296 98 284 98H230" marker-end="url(#arrow)"/>
+                    </g>
+                    <g class="d-nodes">
+                      <rect x="90" y="0" width="140" height="44" rx="8"/>
+                      <rect x="90" y="76" width="140" height="44" rx="8"/>
+                      <rect x="90" y="152" width="140" height="56" rx="8"/>
+                      <rect class="d-gate" x="90" y="240" width="140" height="44" rx="8"/>
+                      <rect class="d-ok" x="10" y="344" width="130" height="44" rx="8"/>
+                      <rect x="180" y="344" width="130" height="44" rx="8"/>
+                    </g>
+                    <g class="d-text">
+                      <text x="160" y="27">Plan &amp; spec</text>
+                      <text x="160" y="103">Producer agent</text>
+                      <text x="160" y="176">Critic agent</text>
+                      <text class="d-sub" x="160" y="195">scores 0–100</text>
+                      <text x="160" y="267">Quality gate</text>
+                      <text class="d-ok-text" x="75" y="371">Proceed</text>
+                      <text x="245" y="371">Ask a person</text>
+                    </g>
+                    <g class="d-labels">
+                      <text class="d-pass-label" x="64" y="314" text-anchor="end">passes</text>
+                      <text x="252" y="314" text-anchor="start">stalls</text>
+                      <text x="0" y="0" transform="translate(311 180) rotate(90)">refine</text>
+                    </g>
+                  </svg>
+                  <figcaption>A producer agent drafts, a critic scores the draft, and the quality gate decides: proceed, refine with feedback, or ask a person when scores stop improving.</figcaption>
+                </figure>
+              </div>
+              <figure class="loop-figure" aria-labelledby="loop-caption">
+                <div class="loop-grid">
+                  <div class="loop-axis" aria-hidden="true">
+                    <span class="gate-tag">Quality gate 90</span>
+                  </div>
+                  <ol class="loop-runs">
+                    <li class="run" style="--score: 62; --i: 0">
+                      <span class="run-name">Draft 1</span>
+                      <span class="run-track" aria-hidden="true"><span class="run-bar"></span></span>
+                      <span class="run-score"><span class="sr-only">scored </span>62</span>
+                      <span class="run-result">refine</span>
+                    </li>
+                    <li class="run" style="--score: 78; --i: 1">
+                      <span class="run-name">Draft 2</span>
+                      <span class="run-track" aria-hidden="true"><span class="run-bar"></span></span>
+                      <span class="run-score"><span class="sr-only">scored </span>78</span>
+                      <span class="run-result">refine</span>
+                    </li>
+                    <li class="run run--pass" style="--score: 91; --i: 2">
+                      <span class="run-name">Draft 3</span>
+                      <span class="run-track" aria-hidden="true"><span class="run-bar"></span></span>
+                      <span class="run-score"><span class="sr-only">scored </span>91</span>
+                      <span class="run-result"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>passes</span>
+                    </li>
+                  </ol>
+                </div>
+                <figcaption id="loop-caption">An illustrative run: the critic scores each draft out of 100. Below the gate (85 in this run), the draft goes back to the producer with the critic’s feedback. If scores stop improving, Respec-AI asks a person instead of looping forever.</figcaption>
+              </figure>
+              <ul class="bullets">
+                <li>Created an AI workflow orchestration system that enforces producer/critic refinement loops, ensuring LLM-generated code adheres to original design intent through iterative quality gates.</li>
+                <li>Implemented a context optimization architecture that separates control flow from data flow across AI agents, reducing orchestrator context consumption by <strong>90–95%</strong> in multi-iteration refinement loops.</li>
+                <li>Designed a two-lane critic contract that separates a transparent 0–100 content-quality score from hard-stop structural blockers, so scoring stays honest while blocking issues still gate loop completion.</li>
+              </ul>
+              <details class="more">
+                <summary><span class="when-closed">Show 4 more</span><span class="when-open">Show less</span></summary>
+                <ul class="bullets">
+                  <li>Architected a meta-MCP server that dynamically generates <strong>30</strong> platform-specific workflow tools, integrating with Linear, GitHub, or local Markdown through the adapter pattern.</li>
+                  <li>Designed agents as isolated, self-sufficient processors that retrieve their own data by loop ID, eliminating brittle parameter-passing chains and letting each agent evolve independently.</li>
+                  <li>Implemented stagnation detection that recognizes when refinement loops stop improving and escalates to human review with targeted feedback, preventing wasted compute.</li>
+                  <li>Shipped the platform as a one-command CLI install that generates platform-specific commands and agents for Claude Code, OpenCode, and Codex.</li>
+                </ul>
+              </details>
+              <p class="stack">Built with Python, MCP, FastMCP, and Pydantic.</p>
+            </article>
+
+            <article id="best-practices-rag" class="project">
+              <header class="project-head">
+                <h3 class="project-title">Best-Practices-RAG</h3>
+                <a class="repo-link" href="https://github.com/mmcclatchy/best-practices-rag">
+                  <span>github.com/<wbr>mmcclatchy/<wbr>best-practices-rag</span>
+                  <svg class="icon" aria-hidden="true"><use href="#i-external"/></svg>
+                </a>
+              </header>
+              <p class="project-lede">Keeps AI coding agents current. It answers from a versioned Neo4j knowledge graph first, researches only when its knowledge is missing or stale, and stores what it learns for next time.</p>
+              <div class="project-figures">
+                <figure class="diagram">
+                  <svg class="diagram-wide" viewBox="0 56 680 148" aria-hidden="true">
+                    <g class="d-edges">
+                      <path d="M112 94H148" marker-end="url(#arrow)"/>
+                      <path class="d-pass" d="M280 94H556" marker-end="url(#arrow-pass)"/>
+                      <path d="M214 118V162Q214 172 224 172H316" marker-end="url(#arrow)"/>
+                      <path d="M452 172H500" marker-end="url(#arrow)"/>
+                      <path d="M590 146V118" marker-end="url(#arrow)"/>
+                    </g>
+                    <g class="d-nodes">
+                      <rect x="0" y="70" width="112" height="48" rx="8"/>
+                      <rect x="148" y="66" width="132" height="56" rx="8"/>
+                      <rect class="d-ok" x="556" y="66" width="124" height="52" rx="8"/>
+                      <rect x="316" y="146" width="136" height="52" rx="8"/>
+                      <rect x="500" y="146" width="120" height="52" rx="8"/>
+                    </g>
+                    <g class="d-text">
+                      <text x="56" y="99">Coding agent</text>
+                      <text x="214" y="90">Knowledge graph</text>
+                      <text class="d-sub" x="214" y="108">Neo4j, versioned</text>
+                      <text class="d-ok-text" x="618" y="88">Guidance</text>
+                      <text class="d-sub" x="618" y="106">version-accurate</text>
+                      <text x="384" y="168">Research docs</text>
+                      <text class="d-sub" x="384" y="186">official sources</text>
+                      <text x="560" y="168">Store result</text>
+                      <text class="d-sub" x="560" y="186">as new version</text>
+                    </g>
+                    <g class="d-labels">
+                      <text class="d-pass-label" x="418" y="84">fresh: answered from cache, no network call</text>
+                      <text x="224" y="146" text-anchor="start">missing or stale</text>
+                    </g>
+                  </svg>
+                  <svg class="diagram-tall" viewBox="0 0 320 432" aria-hidden="true">
+                    <g class="d-edges">
+                      <path d="M160 44V76" marker-end="url(#arrow)"/>
+                      <path d="M160 128V176" marker-end="url(#arrow)"/>
+                      <path d="M160 228V276" marker-end="url(#arrow)"/>
+                      <path d="M160 328V376" marker-end="url(#arrow)"/>
+                      <path class="d-pass" d="M90 102H48Q36 102 36 114V390Q36 402 48 402H90" marker-end="url(#arrow-pass)"/>
+                    </g>
+                    <g class="d-nodes">
+                      <rect x="90" y="0" width="140" height="44" rx="8"/>
+                      <rect x="90" y="76" width="140" height="52" rx="8"/>
+                      <rect x="90" y="176" width="140" height="52" rx="8"/>
+                      <rect x="90" y="276" width="140" height="52" rx="8"/>
+                      <rect class="d-ok" x="90" y="376" width="140" height="52" rx="8"/>
+                    </g>
+                    <g class="d-text">
+                      <text x="160" y="27">Coding agent</text>
+                      <text x="160" y="99">Knowledge graph</text>
+                      <text class="d-sub" x="160" y="117">Neo4j, versioned</text>
+                      <text x="160" y="199">Research docs</text>
+                      <text class="d-sub" x="160" y="217">official sources</text>
+                      <text x="160" y="299">Store result</text>
+                      <text class="d-sub" x="160" y="317">as new version</text>
+                      <text class="d-ok-text" x="160" y="399">Guidance</text>
+                      <text class="d-sub" x="160" y="417">version-accurate</text>
+                    </g>
+                    <g class="d-labels">
+                      <text x="168" y="156" text-anchor="start">missing or stale</text>
+                      <text class="d-pass-label" x="0" y="0" transform="translate(24 252) rotate(-90)">fresh: from cache</text>
+                    </g>
+                  </svg>
+                  <figcaption>Fresh knowledge is answered straight from the graph with no network call. Only missing or stale topics trigger research, and every result is stored for future queries.</figcaption>
+                </figure>
+              </div>
+              <ul class="bullets">
+                <li>Built a RAG pipeline that detects stale cached best practices, fetches current library docs from authoritative sources, and synthesizes version-accurate guidance for AI coding agents.</li>
+                <li>Eliminated stale AI-generated code with a versioned Neo4j knowledge graph that combines hybrid semantic search with freshness-aware cache invalidation.</li>
+                <li>Cut research API cost to <strong>near zero</strong> by serving cached results with no network call and searching the web only on a cache miss or staleness, so every search is reused by all future queries.</li>
+              </ul>
+              <details class="more">
+                <summary><span class="when-closed">Show 3 more</span><span class="when-open">Show less</span></summary>
+                <ul class="bullets">
+                  <li>Prevented context-window overload with a <strong>3-agent pipeline</strong> that separates research, storage, and synthesis into implementation-ready guidance.</li>
+                  <li>Grounded AI code generation in authoritative patterns and explicit anti-patterns from official docs and community sources, steering models away from outdated, non-idiomatic output.</li>
+                  <li>Delivered a language-agnostic knowledge engine from a single global install, serving idiomatic patterns across Go, Rust, Python, and TypeScript projects on one machine.</li>
+                </ul>
+              </details>
+              <p class="stack">Built with Python, Neo4j, Exa, and AI agents.</p>
+            </article>
+
+            <div class="also">
+              <h3 class="also-title">Also built</h3>
+              <div class="also-grid">
+                <article class="mini">
+                  <h4 class="mini-title">Rust Authentication Service</h4>
+                  <p>An Axum microservice with JWTs, email-based two-factor auth, REST APIs, and OpenAPI docs, released through GitHub Actions, Docker, and DigitalOcean with pre-commit checks.</p>
+                  <p class="stack">Rust, Axum, Postgres, Redis, Terraform</p>
+                  <a class="repo-link" href="https://github.com/mmcclatchy/rust-authentication-service">
+                    <span>github.com/<wbr>mmcclatchy/<wbr>rust-authentication-service</span>
+                    <svg class="icon" aria-hidden="true"><use href="#i-external"/></svg>
+                  </a>
+                </article>
+                <article class="mini">
+                  <h4 class="mini-title">Proxy Load Balancer</h4>
+                  <p>A distributed load balancer in Rust over gRPC and HTTP, with real-time health monitoring across worker nodes and an adaptive decision engine for fault-tolerant routing.</p>
+                  <p class="stack">Rust, gRPC, HTTP</p>
+                  <a class="repo-link" href="https://github.com/mmcclatchy/proxy-load-balancer">
+                    <span>github.com/<wbr>mmcclatchy/<wbr>proxy-load-balancer</span>
+                    <svg class="icon" aria-hidden="true"><use href="#i-external"/></svg>
+                  </a>
+                </article>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============ Experience ============ -->
+        <section id="experience" class="panel" aria-labelledby="experience-title">
+          <div class="wrap panel-inner">
+            <h2 id="experience-title" class="panel-title">Experience</h2>
+            <article class="job">
+              <header class="job-head">
+                <h3 class="job-title">Software / Data Engineer <span class="job-org">at Arkatechture</span></h3>
+                <p class="job-dates"><time datetime="2023-10">Oct 2023</time> – <time datetime="2026-03">Mar 2026</time></p>
+              </header>
+              <ul class="bullets">
+                <li>Designed and built a framework from the ground up for event-driven data pipelines using Python, Terraform, Docker, Snowflake, and AWS S3, SQS, and Lambda, reducing development time by <strong>60%</strong>.</li>
+                <li>Led an event-handling refactor that centralized diverse event ingestion and processing behind a decoupled architecture, improving platform observability and extensibility.</li>
+                <li>Constructed highly reusable Terraform modules as building blocks for AWS infrastructure and Snowflake resources, cutting the time to create resources by <strong>85%</strong>.</li>
+              </ul>
+              <details class="more">
+                <summary><span class="when-closed">Show 3 more</span><span class="when-open">Show less</span></summary>
+                <ul class="bullets">
+                  <li>Developed a two-layer abstraction for AWS Lambda functions that streamlines S3 and SQS event processing, handling logging, error management, event parsing, and success or error events.</li>
+                  <li>Optimized pipeline performance by batching files and tuning Lambda compute, memory, and concurrency to prevent Snowflake table locks, API rate limiting, and Lambda timeouts.</li>
+                  <li>Added geocoding to a data pipeline, integrating multiple geocoding APIs for fallback redundancy, to obtain census data for credit unions lending to underserved regions of the United States.</li>
+                </ul>
+              </details>
+              <p class="stack job-stack">Worked with Python, Terraform, Snowflake, Docker, and AWS Lambda, S3, and SQS.</p>
+            </article>
+
+            <article class="job">
+              <header class="job-head">
+                <h3 class="job-title">Software Engineer <span class="job-org">at Vault Health</span></h3>
+                <p class="job-dates"><time datetime="2021-03">Mar 2021</time> – <time datetime="2023-05">May 2023</time></p>
+              </header>
+              <ul class="bullets">
+                <li>Streamlined order processing with an AWS Lambda batching workflow, making processing <strong>16× faster</strong> and saving over <strong>$150,000</strong> in product and operational costs.</li>
+                <li>Built HIPAA-compliant medical record PDF export workflows for <strong>3.5 million patients</strong>, then optimized the Python, SQL queries, and AWS ECS infrastructure to cut export runtime from <strong>1–2 weeks to 6 hours</strong>.</li>
+                <li>Turned recurring production scripts into self-service internal tools with REST APIs and frontends, letting non-engineers resolve issues independently and reducing escalations by <strong>80%</strong>.</li>
+              </ul>
+              <details class="more">
+                <summary><span class="when-closed">Show 2 more</span><span class="when-open">Show less</span></summary>
+                <ul class="bullets">
+                  <li>As front-line production engineering on the SRE team, engineered a Kafka, AWS Lambda, and ECS-based script runner that streamlined script execution and audited every script run against production services.</li>
+                  <li>Designed and implemented a backend feature that automatically emails labs detailed error information when they upload incorrectly formatted files, reducing lab-related toil by <strong>60%</strong>.</li>
+                </ul>
+              </details>
+              <p class="stack job-stack">Worked with Python, SQL, Kafka, REST APIs, and AWS Lambda and ECS.</p>
+            </article>
+          </div>
+        </section>
+
+        <!-- ============ Skills & education ============ -->
+        <section id="skills" class="panel" aria-labelledby="skills-title">
+          <div class="wrap panel-inner">
+            <h2 id="skills-title" class="panel-title">Skills</h2>
+            <dl class="skills">
+              <div>
+                <dt>AI and LLM systems</dt>
+                <dd>AI agent development, LLM workflows, AI workflow orchestration, LLM evaluation, prompt engineering, RAG, MCP, FastMCP, hybrid search, Claude Code, Exa</dd>
+              </div>
+              <div>
+                <dt>Languages</dt>
+                <dd>Python, Rust, SQL, JavaScript</dd>
+              </div>
+              <div>
+                <dt>Backend and architecture</dt>
+                <dd>FastAPI, Axum, REST APIs, gRPC, OpenAPI, Kafka, pub-sub, JWT, object-oriented design</dd>
+              </div>
+              <div>
+                <dt>Cloud and infrastructure</dt>
+                <dd>AWS Lambda, S3, SQS, and ECS, Terraform, Docker, Nginx, DigitalOcean</dd>
+              </div>
+              <div>
+                <dt>Data</dt>
+                <dd>Snowflake, Postgres, Redis, Neo4j, knowledge graphs</dd>
+              </div>
+              <div>
+                <dt>Reliability and delivery</dt>
+                <dd>Production engineering, site reliability engineering, CI/CD, GitHub Actions, Git</dd>
+              </div>
+            </dl>
+
+            <h3 id="education" class="subhead">Education</h3>
+            <ul class="education">
+              <li>
+                <p class="edu-credential">Software Engineering Boot Camp</p>
+                <p class="edu-school">App Academy</p>
+                <p class="edu-year"><time datetime="2020">2020</time></p>
+              </li>
+              <li>
+                <p class="edu-credential">Master’s in Acupuncture</p>
+                <p class="edu-school">Academy for Five Element Acupuncture</p>
+                <p class="edu-year"><time datetime="2013">2013</time></p>
+              </li>
+              <li>
+                <p class="edu-credential">BS in Psychology</p>
+                <p class="edu-school">Kutztown University of Pennsylvania</p>
+                <p class="edu-year"><time datetime="2008">2008</time></p>
+              </li>
+            </ul>
+          </div>
+        </section>
+
+        <!-- ============ About ============ -->
+        <section id="about" class="panel" aria-labelledby="about-title">
+          <div class="wrap panel-inner">
+            <h2 id="about-title" class="panel-title">About</h2>
+            <div class="prose">
+              <p>I’ve been passionate about technology from an early age. I was building my own PCs by age ten, and I worked as a computer technician before and during college.</p>
+              <p>Then I spent years studying people, through psychology and later acupuncture. I still notice when a system makes someone’s day harder, and I love building ones that make it easier, whether that someone is a user or a teammate.</p>
+              <p>Since moving into software, I’ve worked across backend, platform, and data engineering, turning the slow, manual, and fragile parts of production into systems a team can trust: event-driven pipelines on AWS and Snowflake, reusable Terraform infrastructure, and HIPAA-compliant healthcare backends. AI is the newest layer of that work, and I hold it to the same standard.</p>
+            </div>
+            <ol class="path" aria-label="Career path">
+              <li><span class="path-year">Early</span><span class="path-step">PC builds and tech support</span></li>
+              <li><span class="path-year">2008</span><span class="path-step">Psychology degree</span></li>
+              <li><span class="path-year">2013</span><span class="path-step">Acupuncture master’s</span></li>
+              <li><span class="path-year">2020</span><span class="path-step">App Academy</span></li>
+              <li><span class="path-year">2021</span><span class="path-step">Vault Health</span></li>
+              <li><span class="path-year">2023</span><span class="path-step">Arkatechture</span></li>
+              <li class="path-now"><span class="path-year">Now</span><span class="path-step">AI systems</span></li>
+            </ol>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <!-- ============ Contact ============ -->
+    <section id="contact" class="contact" aria-labelledby="contact-title">
+      <div class="wrap contact-grid">
+        <div>
+          <h2 id="contact-title" class="contact-title">Let’s talk.</h2>
+          <p class="contact-text">I’m looking for AI engineering roles. Email is the best way to reach me.</p>
+        </div>
+        <div>
+          <p class="contact-email">
+            <a href="mailto:markmcclatchy@gmail.com">markmcclatchy@gmail.com</a>
+            <button type="button" class="btn btn--small copy-btn" data-copy="markmcclatchy@gmail.com" hidden>
+              <svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg>Copy
+            </button>
+          </p>
+          <ul class="contact-links">
+            <li><a href="https://www.linkedin.com/in/mark-mcclatchy-155367bb/"><svg class="icon" aria-hidden="true"><use href="#i-linkedin"/></svg>LinkedIn</a></li>
+            <li><a href="https://github.com/mmcclatchy"><svg class="icon" aria-hidden="true"><use href="#i-github"/></svg>GitHub</a></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>© 2026 Mark McClatchy. Built by hand with HTML, CSS, and a little JavaScript.</p>
+    </div>
+  </footer>
+
+  <div id="toast" class="toast" popover="manual" aria-hidden="true">Email address copied</div>
+  <p id="announcer" class="sr-only" aria-live="polite"></p>
+</body>
+</html>
