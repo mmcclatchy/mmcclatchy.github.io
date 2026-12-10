@@ -1,0 +1,39 @@
+# Mark McClatchy
+
+> AI Systems Engineer. Mark builds agent workflows, RAG systems, and MCP tooling, and treats them as software that has to be correct, observable, and safe to ship. Background in backend, platform, and data engineering (Python, AWS, Terraform, Snowflake). Open to AI engineering roles.
+
+Approach: models for the judgment calls, deterministic code for everything that has to be right every time.
+
+Contact: markmcclatchy@gmail.com · https://markmcclatchy.com/ · https://github.com/mmcclatchy · https://www.linkedin.com/in/mark-mcclatchy-155367bb/
+
+Projects:
+
+- Respec-AI: spec-driven development with AI agents. Each step must clear a critic's 0–100 quality gate, or a person's sign-off, before the next one starts. Separating control flow from data flow cut orchestrator context use by 90–95%. A meta-MCP server generates 30 workflow tools for Linear, GitHub, or local Markdown. Stagnation detection escalates to a person when refinement stops improving. One-command install for Claude Code, OpenCode, and Codex. Python, MCP, FastMCP, Pydantic.
+- Best-Practices-RAG: keeps AI coding agents current. Answers from a versioned Neo4j knowledge graph with hybrid semantic search, and researches official docs only when knowledge is missing or stale, which brings research API cost to near zero. A 3-agent pipeline separates research, storage, and synthesis. Python, Neo4j, Exa.
+- Rust Authentication Service: an Axum microservice with JWTs, email-based two-factor auth, REST APIs, and OpenAPI docs, released through GitHub Actions, Docker, and DigitalOcean. Rust, Postgres, Redis, Terraform.
+- Proxy Load Balancer: a distributed load balancer in Rust over gRPC and HTTP, with real-time health monitoring and an adaptive decision engine for fault-tolerant routing.
+
+Experience:
+
+- Software / Data Engineer, Arkatechture (Oct 2023 – Mar 2026): built a framework for event-driven data pipelines (Python, Terraform, Docker, Snowflake, AWS S3, SQS, Lambda) that cut development time by 60%; reusable Terraform modules that cut resource creation time by 85%; led an event-handling refactor for observability and extensibility.
+- Software Engineer, Vault Health (Mar 2021 – May 2023): an AWS Lambda batching workflow that made order processing 16× faster and saved over $150,000; HIPAA-compliant medical record exports for 3.5 million patients, with runtime cut from 1–2 weeks to 6 hours; self-service internal tools that reduced escalations by 80%.
+
+Education: Software Engineering Boot Camp, App Academy (2020). Master's in Acupuncture, Academy for Five Element Acupuncture (2013). BS in Psychology, Kutztown University of Pennsylvania (2008).
+
+## Resume
+
+- [Resume in JSON Resume format](https://markmcclatchy.com/resume.json): the complete resume, with every project and job highlight, skills, and education
+- [Resume (PDF)](https://markmcclatchy.com/Mark-McClatchy-Resume.pdf): two-page printable version
+- [Website](https://markmcclatchy.com/): the same content as a web page
+
+## Source code
+
+- [Respec-AI](https://github.com/mmcclatchy/respec-ai)
+- [Best-Practices-RAG](https://github.com/mmcclatchy/best-practices-rag)
+- [Rust Authentication Service](https://github.com/mmcclatchy/rust-authentication-service)
+- [Proxy Load Balancer](https://github.com/mmcclatchy/proxy-load-balancer)
+
+## Optional
+
+- [GitHub profile](https://github.com/mmcclatchy)
+- [LinkedIn profile](https://www.linkedin.com/in/mark-mcclatchy-155367bb/)

@@ -1,0 +1,145 @@
+{
+  "$schema": "https://raw.githubusercontent.com/jsonresume/resume-schema/v1.0.0/schema.json",
+  "basics": {
+    "name": "Mark McClatchy",
+    "label": "AI Systems Engineer",
+    "image": "https://markmcclatchy.com/assets/mark-mcclatchy.jpg",
+    "email": "markmcclatchy@gmail.com",
+    "url": "https://markmcclatchy.com/",
+    "summary": "Models for the judgment calls. Deterministic code for everything that has to be right every time. I build agent workflows, RAG systems, and MCP tooling, and I treat them as software that has to be correct, observable, and safe to ship, not a demo that works once. Since moving into software, I’ve worked across backend, platform, and data engineering, turning the slow, manual, and fragile parts of production into systems a team can trust: event-driven pipelines on AWS and Snowflake, reusable Terraform infrastructure, and HIPAA-compliant healthcare backends. AI is the newest layer of that work, and I hold it to the same standard.",
+    "profiles": [
+      {
+        "network": "LinkedIn",
+        "username": "mark-mcclatchy-155367bb",
+        "url": "https://www.linkedin.com/in/mark-mcclatchy-155367bb/"
+      },
+      {
+        "network": "GitHub",
+        "username": "mmcclatchy",
+        "url": "https://github.com/mmcclatchy"
+      }
+    ]
+  },
+  "work": [
+    {
+      "name": "Arkatechture",
+      "position": "Software / Data Engineer",
+      "startDate": "2023-10",
+      "endDate": "2026-03",
+      "highlights": [
+        "Designed and built a framework from the ground up for event-driven data pipelines using Python, Terraform, Docker, Snowflake, and AWS S3, SQS, and Lambda, reducing development time by 60%.",
+        "Led an event-handling refactor that centralized diverse event ingestion and processing behind a decoupled architecture, improving platform observability and extensibility.",
+        "Constructed highly reusable Terraform modules as building blocks for AWS infrastructure and Snowflake resources, cutting the time to create resources by 85%.",
+        "Developed a two-layer abstraction for AWS Lambda functions that streamlines S3 and SQS event processing, handling logging, error management, event parsing, and success or error events.",
+        "Optimized pipeline performance by batching files and tuning Lambda compute, memory, and concurrency to prevent Snowflake table locks, API rate limiting, and Lambda timeouts.",
+        "Added geocoding to a data pipeline, integrating multiple geocoding APIs for fallback redundancy, to obtain census data for credit unions lending to underserved regions of the United States."
+      ]
+    },
+    {
+      "name": "Vault Health",
+      "position": "Software Engineer",
+      "startDate": "2021-03",
+      "endDate": "2023-05",
+      "highlights": [
+        "Streamlined order processing with an AWS Lambda batching workflow, making processing 16× faster and saving over $150,000 in product and operational costs.",
+        "Built HIPAA-compliant medical record PDF export workflows for 3.5 million patients, then optimized the Python, SQL queries, and AWS ECS infrastructure to cut export runtime from 1–2 weeks to 6 hours.",
+        "Turned recurring production scripts into self-service internal tools with REST APIs and frontends, letting non-engineers resolve issues independently and reducing escalations by 80%.",
+        "As front-line production engineering on the SRE team, engineered a Kafka, AWS Lambda, and ECS-based script runner that streamlined script execution and audited every script run against production services.",
+        "Designed and implemented a backend feature that automatically emails labs detailed error information when they upload incorrectly formatted files, reducing lab-related toil by 60%."
+      ]
+    }
+  ],
+  "projects": [
+    {
+      "name": "Respec-AI",
+      "description": "Spec-driven development with AI agents. It turns a plan into a roadmap, phases, and code, and each step has to clear a critic’s quality gate, or your sign-off, before the next one starts.",
+      "url": "https://github.com/mmcclatchy/respec-ai",
+      "highlights": [
+        "Created an AI workflow orchestration system that enforces producer/critic refinement loops, ensuring LLM-generated code adheres to original design intent through iterative quality gates.",
+        "Implemented a context optimization architecture that separates control flow from data flow across AI agents, reducing orchestrator context consumption by 90–95% in multi-iteration refinement loops.",
+        "Designed a two-lane critic contract that separates a transparent 0–100 content-quality score from hard-stop structural blockers, so scoring stays honest while blocking issues still gate loop completion.",
+        "Architected a meta-MCP server that dynamically generates 30 platform-specific workflow tools, integrating with Linear, GitHub, or local Markdown through the adapter pattern.",
+        "Designed agents as isolated, self-sufficient processors that retrieve their own data by loop ID, eliminating brittle parameter-passing chains and letting each agent evolve independently.",
+        "Implemented stagnation detection that recognizes when refinement loops stop improving and escalates to human review with targeted feedback, preventing wasted compute.",
+        "Shipped the platform as a one-command CLI install that generates platform-specific commands and agents for Claude Code, OpenCode, and Codex."
+      ],
+      "keywords": ["Python", "MCP", "FastMCP", "Pydantic"]
+    },
+    {
+      "name": "Best-Practices-RAG",
+      "description": "Keeps AI coding agents current. It answers from a versioned Neo4j knowledge graph first, researches only when its knowledge is missing or stale, and stores what it learns for next time.",
+      "url": "https://github.com/mmcclatchy/best-practices-rag",
+      "highlights": [
+        "Built a RAG pipeline that detects stale cached best practices, fetches current library docs from authoritative sources, and synthesizes version-accurate guidance for AI coding agents.",
+        "Eliminated stale AI-generated code with a versioned Neo4j knowledge graph that combines hybrid semantic search with freshness-aware cache invalidation.",
+        "Cut research API cost to near zero by serving cached results with no network call and searching the web only on a cache miss or staleness, so every search is reused by all future queries.",
+        "Prevented context-window overload with a 3-agent pipeline that separates research, storage, and synthesis into implementation-ready guidance.",
+        "Grounded AI code generation in authoritative patterns and explicit anti-patterns from official docs and community sources, steering models away from outdated, non-idiomatic output.",
+        "Delivered a language-agnostic knowledge engine from a single global install, serving idiomatic patterns across Go, Rust, Python, and TypeScript projects on one machine."
+      ],
+      "keywords": ["Python", "Neo4j", "Exa", "AI agents"]
+    },
+    {
+      "name": "Rust Authentication Service",
+      "description": "An Axum microservice with JWTs, email-based two-factor auth, REST APIs, and OpenAPI docs, released through GitHub Actions, Docker, and DigitalOcean with pre-commit checks.",
+      "url": "https://github.com/mmcclatchy/rust-authentication-service",
+      "keywords": ["Rust", "Axum", "Postgres", "Redis", "Terraform"]
+    },
+    {
+      "name": "Proxy Load Balancer",
+      "description": "A distributed load balancer in Rust over gRPC and HTTP, with real-time health monitoring across worker nodes and an adaptive decision engine for fault-tolerant routing.",
+      "url": "https://github.com/mmcclatchy/proxy-load-balancer",
+      "keywords": ["Rust", "gRPC", "HTTP"]
+    }
+  ],
+  "skills": [
+    {
+      "name": "AI and LLM systems",
+      "keywords": ["AI agent development", "LLM workflows", "AI workflow orchestration", "LLM evaluation", "Prompt engineering", "RAG", "MCP", "FastMCP", "Hybrid search", "Claude Code", "Exa"]
+    },
+    {
+      "name": "Languages",
+      "keywords": ["Python", "Rust", "SQL", "JavaScript"]
+    },
+    {
+      "name": "Backend and architecture",
+      "keywords": ["FastAPI", "Axum", "REST APIs", "gRPC", "OpenAPI", "Kafka", "Pub-sub", "JWT", "Object-oriented design"]
+    },
+    {
+      "name": "Cloud and infrastructure",
+      "keywords": ["AWS Lambda", "AWS S3", "AWS SQS", "AWS ECS", "Terraform", "Docker", "Nginx", "DigitalOcean"]
+    },
+    {
+      "name": "Data",
+      "keywords": ["Snowflake", "Postgres", "Redis", "Neo4j", "Knowledge graphs"]
+    },
+    {
+      "name": "Reliability and delivery",
+      "keywords": ["Production engineering", "Site reliability engineering", "CI/CD", "GitHub Actions", "Git"]
+    }
+  ],
+  "education": [
+    {
+      "institution": "App Academy",
+      "area": "Software Engineering",
+      "studyType": "Boot Camp",
+      "endDate": "2020"
+    },
+    {
+      "institution": "Academy for Five Element Acupuncture",
+      "area": "Acupuncture",
+      "studyType": "Master’s",
+      "endDate": "2013"
+    },
+    {
+      "institution": "Kutztown University of Pennsylvania",
+      "area": "Psychology",
+      "studyType": "Bachelor of Science",
+      "endDate": "2008"
+    }
+  ],
+  "meta": {
+    "canonical": "https://markmcclatchy.com/resume.json",
+    "lastModified": "2026-12-10"
+  }
+}
