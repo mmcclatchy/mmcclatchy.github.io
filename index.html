@@ -24,7 +24,7 @@
   <meta name="twitter:card" content="summary_large_image">
 
   <link rel="preload" href="assets/fonts/AtkinsonNext-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/styles.css?v=2">
 
   <!-- Runs before first paint: apply a saved theme and flag that JS is available. -->
   <script>
@@ -34,7 +34,7 @@
       if (theme === "light" || theme === "dark") document.documentElement.dataset.theme = theme;
     } catch {}
   </script>
-  <script type="module" src="js/main.js"></script>
+  <script type="module" src="js/main.js?v=2"></script>
 
   <script type="application/ld+json">
   {
@@ -111,6 +111,18 @@
     <symbol id="i-moon" viewBox="0 0 24 24">
       <path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7Z"/>
     </symbol>
+    <symbol id="i-search" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+        <circle cx="10.5" cy="10.5" r="6.5"/>
+        <path d="m15.5 15.5 5 5"/>
+      </g>
+    </symbol>
+    <symbol id="i-file" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/>
+        <path d="M14 3v5h5M9 13h6M9 17h6"/>
+      </g>
+    </symbol>
   </svg>
 
   <a class="skip-link" href="#main">Skip to content</a>
@@ -142,6 +154,11 @@
             </a>
           </li>
         </ul>
+        <button type="button" class="search-btn" aria-label="Search the site" aria-haspopup="dialog" aria-controls="palette" hidden>
+          <svg class="icon" aria-hidden="true"><use href="#i-search"/></svg>
+          <span class="search-label" aria-hidden="true">Search</span>
+          <kbd class="search-kbd" aria-hidden="true">Ctrl K</kbd>
+        </button>
         <button type="button" class="theme-toggle" hidden>
           <svg class="icon icon-sun" aria-hidden="true"><use href="#i-sun"/></svg>
           <svg class="icon icon-moon" aria-hidden="true"><use href="#i-moon"/></svg>
@@ -167,6 +184,9 @@
         <div class="hero-actions">
           <a class="btn btn--primary" href="mailto:markmcclatchy@gmail.com">
             <svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg>Email me
+          </a>
+          <a class="btn" href="Mark-McClatchy-Resume.pdf" type="application/pdf">
+            <svg class="icon" aria-hidden="true"><use href="#i-file"/></svg>Resume (PDF)
           </a>
           <a class="btn" href="https://github.com/mmcclatchy">
             <svg class="icon" aria-hidden="true"><use href="#i-github"/></svg>See my GitHub
@@ -277,33 +297,51 @@
                   <figcaption>A producer agent drafts, a critic scores the draft, and the quality gate decides: proceed, refine with feedback, or ask a person when scores stop improving.</figcaption>
                 </figure>
               </div>
-              <figure class="loop-figure" aria-labelledby="loop-caption">
+              <!-- The example run. js/main.js adds the slider and recomputes
+                   each row's outcome from data-score when the gate moves. -->
+              <figure class="loop-figure" aria-labelledby="loop-caption" data-stall-under="3">
                 <div class="loop-grid">
-                  <div class="loop-axis" aria-hidden="true">
-                    <span class="gate-tag">Quality gate 90</span>
+                  <div class="loop-axis">
+                    <span class="gate-tag" aria-hidden="true">Gate <span class="gate-value">85</span></span>
+                    <input id="gate-input" class="gate-input" type="range" min="0" max="100" step="1" value="85" aria-label="Quality gate" hidden>
                   </div>
                   <ol class="loop-runs">
-                    <li class="run" style="--score: 62; --i: 0">
+                    <li class="run" style="--score: 62; --i: 0" data-score="62">
                       <span class="run-name">Draft 1</span>
                       <span class="run-track" aria-hidden="true"><span class="run-bar"></span></span>
                       <span class="run-score"><span class="sr-only">scored </span>62</span>
                       <span class="run-result">refine</span>
                     </li>
-                    <li class="run" style="--score: 78; --i: 1">
+                    <li class="run" style="--score: 78; --i: 1" data-score="78">
                       <span class="run-name">Draft 2</span>
                       <span class="run-track" aria-hidden="true"><span class="run-bar"></span></span>
                       <span class="run-score"><span class="sr-only">scored </span>78</span>
                       <span class="run-result">refine</span>
                     </li>
-                    <li class="run run--pass" style="--score: 91; --i: 2">
+                    <li class="run run--pass" style="--score: 91; --i: 2" data-score="91">
                       <span class="run-name">Draft 3</span>
                       <span class="run-track" aria-hidden="true"><span class="run-bar"></span></span>
                       <span class="run-score"><span class="sr-only">scored </span>91</span>
                       <span class="run-result"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>passes</span>
                     </li>
+                    <li class="run run--skipped" style="--score: 94; --i: 3" data-score="94">
+                      <span class="run-name">Draft 4</span>
+                      <span class="run-track" aria-hidden="true"><span class="run-bar"></span></span>
+                      <span class="run-score"></span>
+                      <span class="run-result"><span class="sr-only">not needed</span></span>
+                    </li>
+                    <li class="run run--skipped" style="--score: 95; --i: 4" data-score="95">
+                      <span class="run-name">Draft 5</span>
+                      <span class="run-track" aria-hidden="true"><span class="run-bar"></span></span>
+                      <span class="run-score"></span>
+                      <span class="run-result"><span class="sr-only">not needed</span></span>
+                    </li>
                   </ol>
                 </div>
-                <figcaption id="loop-caption">An illustrative run: the critic scores each draft out of 100. Below the gate (85 in this run), the draft goes back to the producer with the critic’s feedback. If scores stop improving, Respec-AI asks a person instead of looping forever.</figcaption>
+                <figcaption id="loop-caption">
+                  <p id="gate-outcome" class="gate-outcome">Passes the gate on draft 3.</p>
+                  <p>An illustrative run: the critic scores each draft out of 100, and a draft below the gate goes back to the producer with the critic’s feedback. When scores stop improving (here, by less than 3 points), Respec-AI asks a person instead of looping forever.<span class="gate-hint" hidden> Drag the gate to try a stricter or looser threshold.</span></p>
+                </figcaption>
               </figure>
               <ul class="bullets">
                 <li>Created an AI workflow orchestration system that enforces producer/critic refinement loops, ensuring LLM-generated code adheres to original design intent through iterative quality gates.</li>
@@ -417,7 +455,7 @@
             <div class="also">
               <h3 class="also-title">Also built</h3>
               <div class="also-grid">
-                <article class="mini">
+                <article id="rust-authentication-service" class="mini">
                   <h4 class="mini-title">Rust Authentication Service</h4>
                   <p>An Axum microservice with JWTs, email-based two-factor auth, REST APIs, and OpenAPI docs, released through GitHub Actions, Docker, and DigitalOcean with pre-commit checks.</p>
                   <p class="stack">Rust, Axum, Postgres, Redis, Terraform</p>
@@ -426,7 +464,7 @@
                     <svg class="icon" aria-hidden="true"><use href="#i-external"/></svg>
                   </a>
                 </article>
-                <article class="mini">
+                <article id="proxy-load-balancer" class="mini">
                   <h4 class="mini-title">Proxy Load Balancer</h4>
                   <p>A distributed load balancer in Rust over gRPC and HTTP, with real-time health monitoring across worker nodes and an adaptive decision engine for fault-tolerant routing.</p>
                   <p class="stack">Rust, gRPC, HTTP</p>
@@ -444,7 +482,7 @@
         <section id="experience" class="panel" aria-labelledby="experience-title">
           <div class="wrap panel-inner">
             <h2 id="experience-title" class="panel-title">Experience</h2>
-            <article class="job">
+            <article id="arkatechture" class="job">
               <header class="job-head">
                 <h3 class="job-title">Software / Data Engineer <span class="job-org">at Arkatechture</span></h3>
                 <p class="job-dates"><time datetime="2023-10">Oct 2023</time> – <time datetime="2026-03">Mar 2026</time></p>
@@ -465,7 +503,7 @@
               <p class="stack job-stack">Worked with Python, Terraform, Snowflake, Docker, and AWS Lambda, S3, and SQS.</p>
             </article>
 
-            <article class="job">
+            <article id="vault-health" class="job">
               <header class="job-head">
                 <h3 class="job-title">Software Engineer <span class="job-org">at Vault Health</span></h3>
                 <p class="job-dates"><time datetime="2021-03">Mar 2021</time> – <time datetime="2023-05">May 2023</time></p>
@@ -579,6 +617,7 @@
           <ul class="contact-links">
             <li><a href="https://www.linkedin.com/in/mark-mcclatchy-155367bb/"><svg class="icon" aria-hidden="true"><use href="#i-linkedin"/></svg>LinkedIn</a></li>
             <li><a href="https://github.com/mmcclatchy"><svg class="icon" aria-hidden="true"><use href="#i-github"/></svg>GitHub</a></li>
+            <li><a href="Mark-McClatchy-Resume.pdf" type="application/pdf"><svg class="icon" aria-hidden="true"><use href="#i-file"/></svg>Resume (PDF)</a></li>
           </ul>
         </div>
       </div>
@@ -587,9 +626,24 @@
 
   <footer class="site-footer">
     <div class="wrap">
-      <p>© 2026 Mark McClatchy. Built by hand with HTML, CSS, and a little JavaScript.</p>
+      <p>© 2026 Mark McClatchy</p>
+      <p class="machine-readable">For AI assistants: <a href="llms.txt">llms.txt</a> · <a href="resume.json">resume.json</a></p>
     </div>
   </footer>
+
+  <!-- Command palette (Ctrl/Cmd+K or the search button). js/main.js fills
+       the list from the page itself, so it never goes out of date. -->
+  <dialog id="palette" class="palette" aria-label="Search the site">
+    <div class="palette-field">
+      <svg class="icon" aria-hidden="true"><use href="#i-search"/></svg>
+      <input id="palette-input" type="text" role="combobox" aria-expanded="true" aria-controls="palette-list" aria-autocomplete="list" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="go" placeholder="Search projects, jobs, or a technology" aria-describedby="palette-tip" autofocus>
+      <button type="button" class="palette-close" aria-label="Close search"><span class="on-fine" aria-hidden="true">Esc</span><span class="on-coarse" aria-hidden="true">Close</span></button>
+    </div>
+    <ul id="palette-list" class="palette-list" role="listbox" aria-label="Results"></ul>
+    <p class="palette-empty" hidden>No matches. Try a technology like Kafka or Neo4j.</p>
+    <p id="palette-tip" class="palette-tip">Type a technology to see where Mark has used it.<span class="on-fine"> Arrow keys to move, Enter to open.</span></p>
+    <p class="palette-status sr-only" aria-live="polite"></p>
+  </dialog>
 
   <div id="toast" class="toast" popover="manual" aria-hidden="true">Email address copied</div>
   <p id="announcer" class="sr-only" aria-live="polite"></p>
