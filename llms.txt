@@ -23,7 +23,6 @@ Education: Software Engineering Boot Camp, App Academy (2020). Master's in Acupu
 ## Resume
 
 - [Resume in JSON Resume format](https://markmcclatchy.com/resume.json): the complete resume, with every project and job highlight, skills, and education
-- [Resume (PDF)](https://markmcclatchy.com/Mark-McClatchy-Resume.pdf): two-page printable version
 - [Website](https://markmcclatchy.com/): the same content as a web page
 
 ## Source code

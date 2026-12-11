@@ -9,7 +9,6 @@ css/styles.css              all styles (light/dark themes, diagrams, print layou
 js/main.js                  optional enhancements: tabs, theme toggle, copy email,
                             the Respec-AI gate slider, the command palette
 assets/                     headshot, favicon, social card, Atkinson Hyperlegible fonts (OFL)
-Mark-McClatchy-Resume.pdf   the print layout, saved as a PDF (see below)
 llms.txt                    plain-text summary for AI assistants (llmstxt.org format)
 resume.json                 the full resume in JSON Resume format (jsonresume.org)
 service-worker.js           retires the old site's service worker (see editing notes)
@@ -35,17 +34,12 @@ DNS for markmcclatchy.com (at the registrar) points the apex at GitHub Pages' A 
 
 Print the page, or save it as a PDF from the browser's print dialog. A print stylesheet turns it into a two-page resume: every tab's content prints, whichever tab is open, with every "show more" section expanded.
 
-`Mark-McClatchy-Resume.pdf` is that print layout, saved with headless Chromium. Regenerate it after any content change (with the preview server above running):
-
-```sh
-chromium --headless --no-pdf-header-footer --print-to-pdf=Mark-McClatchy-Resume.pdf http://localhost:8000/
-pdfinfo Mark-McClatchy-Resume.pdf | grep Pages   # should still be 2
-```
+There is deliberately no downloadable resume on the site. Anyone who needs one either has the one sent with an application or can ask by email and get a version tailored to the role.
 
 ## Editing notes
 
 - **After changing `css/styles.css` or `js/main.js`, bump the `?v=` number** on their two tags in `index.html`. GitHub Pages lets browsers cache files for about 10 minutes, and a new version number makes sure new HTML never runs with an old stylesheet or script.
-- **The resume content lives in four places:** `index.html`, `llms.txt`, `resume.json`, and `Mark-McClatchy-Resume.pdf`. When you change a bullet, a date, or a skill, update the first three by hand and regenerate the PDF. Keep `llms.txt` and `resume.json` to plain facts from the page.
+- **The resume content lives in three places:** `index.html`, `llms.txt`, and `resume.json`. When you change a bullet, a date, or a skill, update all three by hand. Keep `llms.txt` and `resume.json` to plain facts from the page.
 
 - The project diagrams are inline SVG in `index.html`. Each has a wide version and a tall (mobile) version, and the stylesheet picks one based on the available width.
 - Projects, Experience, Skills (with Education) and About are tabs. Each is a `<section class="panel">` in `index.html` with a matching link in the tab bar; the first tab is the default.

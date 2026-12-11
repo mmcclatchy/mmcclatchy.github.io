@@ -525,7 +525,6 @@ function initPalette(dialog, opener) {
     const link = (selector) => document.querySelector(selector)?.getAttribute("href");
     const mailto = link('a[href^="mailto:"]');
     const email = mailto?.slice("mailto:".length);
-    const resume = link('a[href$=".pdf"]');
     const linkedin = link('a[href*="linkedin.com/"]');
     const github = link('.masthead a[href^="https://github.com/"]');
 
@@ -533,7 +532,6 @@ function initPalette(dialog, opener) {
       add({ kind: "Action", title: "Copy email address", sub: email, run: () => copyEmail(email) });
     }
     if (mailto) add({ kind: "Action", title: "Email Mark", sub: email, run: () => location.assign(mailto) });
-    if (resume) add({ kind: "Action", title: "Resume (PDF)", sub: "Two pages, printable", run: () => location.assign(resume) });
     if (linkedin) add({ kind: "Link", title: "LinkedIn", sub: linkedin.replace(/^https:\/\/(www\.)?/, "").replace(/\/$/, ""), run: () => location.assign(linkedin) });
     if (github) add({ kind: "Link", title: "GitHub", sub: github.replace(/^https:\/\//, ""), run: () => location.assign(github) });
     if (toggle) {
