@@ -4,7 +4,7 @@
     "name": "Mark McClatchy",
     "label": "AI Systems Engineer",
     "image": "https://markmcclatchy.com/assets/mark-mcclatchy.jpg",
-    "email": "markmcclatchy@gmail.com",
+    "email": "mark@markmcclatchy.com",
     "url": "https://markmcclatchy.com/",
     "summary": "Models for the judgment calls. Deterministic code for everything that has to be right every time. I build agent workflows, RAG systems, and MCP tooling, and I treat them as software that has to be correct, observable, and safe to ship, not a demo that works once. Since moving into software, I’ve worked across backend, platform, and data engineering, turning the slow, manual, and fragile parts of production into systems a team can trust: event-driven pipelines on AWS and Snowflake, reusable Terraform infrastructure, and HIPAA-compliant healthcare backends. AI is the newest layer of that work, and I hold it to the same standard.",
     "profiles": [

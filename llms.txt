@@ -4,7 +4,7 @@
 
 Approach: models for the judgment calls, deterministic code for everything that has to be right every time.
 
-Contact: markmcclatchy@gmail.com · https://markmcclatchy.com/ · https://github.com/mmcclatchy · https://www.linkedin.com/in/mark-mcclatchy-155367bb/
+Contact: mark@markmcclatchy.com · https://markmcclatchy.com/ · https://github.com/mmcclatchy · https://www.linkedin.com/in/mark-mcclatchy-155367bb/
 
 Projects:
 
